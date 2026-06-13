@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Watson Orchestrate Assistant</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Force vertical layout: header first, then chat, then footer */
+        body {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            font-family: system-ui, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background: #f5f7fb;
+        }
+
+        /* HEADER – ensure it stays at top */
+        .app-header {
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+            flex-shrink: 0;  /* prevent shrinking */
+            order: 1;        /* explicitly first */
+        }
+
+        .app-header h1 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .app-header p {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-top: 0.25rem;
+        }
+
+        /* MAIN chat container – takes remaining space */
+        .chat-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 1.5rem;
+            max-width: 1300px;
+            margin: 0 auto;
+            width: 100%;
+            order: 2;        /* second in order */
+        }
+
+        #root {
+            flex: 1;
+            background: #ffffff;
+            border-radius: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            min-height: 500px;
+            border: 1px solid #eef2f6;
+        }
+
+        .loading-placeholder {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+            color: #64748b;
+            font-size: 0.9rem;
+            background: #fafcff;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.75rem;
+            color: #94a3b8;
+            border-top: 1px solid #eef2f6;
+            background: #ffffff;
+            flex-shrink: 0;
+            order: 3;        /* footer last */
+        }
+
+        @media (max-width: 640px) {
+            .chat-container {
+                padding: 0.75rem;
+            }
+            .app-header {
+                padding: 0.75rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- HEADER – now guaranteed to be first visually -->
+<header class="app-header">
+    <h1>🧠 Watson Orchestrate Assistant</h1>
+    <p>Your intelligent copilot — ask questions, get insights, automate tasks</p>
+</header>
+
+<main class="chat-container">
+    <div id="root">
+        <div class="loading-placeholder">
+            ⚡ Loading assistant...
+        </div>
+    </div>
+</main>
+
+<footer>
+    Powered by IBM watsonx Orchestrate &nbsp;|&nbsp; Secure & enterprise‑ready
+</footer>
+
+<script>
+    // Your exact configuration
+    window.wxOConfiguration = {
+        orchestrationID: "472b593f0cc5425d8b633493c247858d_fa4aeb38-5b1c-467f-8889-b8168b7c4a42",
+        hostURL: "https://jp-tok.watson-orchestrate.cloud.ibm.com",
+        rootElementID: "root",
+        deploymentPlatform: "ibmcloud",
+        crn: "crn:v1:bluemix:public:watsonx-orchestrate:jp-tok:a/472b593f0cc5425d8b633493c247858d:fa4aeb38-5b1c-467f-8889-b8168b7c4a42::",
+        chatOptions: {
+            agentId: "1b8a62df-4276-48e7-8a48-2da646eb158d", 
+        }
+    };
+
+    setTimeout(function () {
+        const script = document.createElement('script');
+        script.src = `${window.wxOConfiguration.hostURL}/wxochat/wxoLoader.js?embed=true`;
+        script.addEventListener('load', function () {
+            if (typeof wxoLoader !== 'undefined' && wxoLoader.init) {
+                wxoLoader.init();
+            } else {
+                console.warn('wxoLoader not found');
+                const rootDiv = document.getElementById('root');
+                if (rootDiv) {
+                    rootDiv.innerHTML = '<div class="loading-placeholder" style="color:#b91c1c;">⚠️ Failed to load assistant.</div>';
+                }
+            }
+        });
+        script.addEventListener('error', function () {
+            const rootDiv = document.getElementById('root');
+            if (rootDiv) {
+                rootDiv.innerHTML = '<div class="loading-placeholder" style="color:#b91c1c;">❌ Unable to load chat widget.</div>';
+            }
+        });
+        document.head.appendChild(script);
+    }, 0);
+</script>
+</body>
+</html>
